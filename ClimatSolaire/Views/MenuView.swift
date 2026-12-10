@@ -31,6 +31,8 @@ struct MenuView: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Theme.background.ignoresSafeArea())
             .navigationTitle("Menu")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -108,3 +110,4 @@ struct MenuView: View {
         }
     }
 }
+

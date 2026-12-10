@@ -145,7 +145,6 @@ struct PlacePickerView: View {
     }
 
     // MARK: - Actions
-
     /// Enregistre le lieu dans l'état partagé puis ferme la feuille.
     private func choose(_ place: Place) {
         appState.selectedPlace = place

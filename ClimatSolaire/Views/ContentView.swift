@@ -10,7 +10,7 @@ struct ContentView: View {
                     .placeToolbar()
             }
             .tabItem { Label("Réchauffement", systemImage: "thermometer.sun") }
-            /*
+            
              NavigationStack {
              SolarView()
              .placeToolbar()
@@ -29,10 +29,9 @@ struct ContentView: View {
              }
              .tabItem { Label("Feux", systemImage: "flame") }
              }
-             */
+             
         }
     }
-}
 
     #Preview {
     ContentView().environment(AppState())

@@ -16,6 +16,9 @@ final class AppState {
     var selectedPlace: Place? {
         didSet { saveSelectedPlace() }
     }
+    /// Puissance crête choisie dans l'onglet Production, réutilisée par l'onglet Rentabilité.
+    /// Utilisé par : SolarView (modification), PaybackView (lecture).
+    var peakPowerKWc: Double = SolarDefaults.peakPowerKWc
     let favorites: FavoritesStore
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let placeKey = "selectedPlace.v1"

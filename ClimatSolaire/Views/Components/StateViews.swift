@@ -74,3 +74,65 @@ struct SourceCaption: View {
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
+
+/// Bandeau discret « Données issues du cache » affiché 1–2 s (exigence cache NASA POWER).
+/// Utilisé par : WarmingView, SolarView, PaybackView (en overlay).
+struct CacheBanner: View {
+    var body: some View {
+        Label("Données issues du cache", systemImage: "internaldrive")
+            .font(.footnote.weight(.semibold))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .background(.thinMaterial, in: Capsule())
+            .padding(.top, 8)
+            .transition(.move(edge: .top).combined(with: .opacity))
+    }
+}
+
+
+/// Pile adaptative : côte à côte sur grand écran (iPad, iPhone en paysage large), l'une sous l'autre sinon.
+/// Utilisé par : SolarView, PaybackView, FiresView (formulaire | résultats).
+struct AdaptiveStack<First: View, Second: View>: View {
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @ViewBuilder let first: First
+    @ViewBuilder let second: Second
+
+    var body: some View {
+        if sizeClass == .regular {
+            HStack(alignment: .top, spacing: 24) {
+                VStack(spacing: 16) { first }
+                    .frame(maxWidth: 380)
+                VStack(spacing: 16) { second }
+            }
+        } else {
+            VStack(spacing: 16) {
+                first
+                second
+            }
+        }
+    }
+}
+
+/// Carte « chiffre clé » (grand nombre + légende).
+/// Utilisé par : SolarView, PaybackView, FiresView.
+struct StatTile: View {
+    let title: String
+    let value: String
+    var systemImage: String = "chart.bar"
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Label(title, systemImage: systemImage)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Text(value)
+                .font(.title2.bold())
+                .minimumScaleFactor(0.6)
+                .lineLimit(1)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12))
+    }
+}
+
